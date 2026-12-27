@@ -1,0 +1,12 @@
+[package]
+name = "sevyn-license-scanner"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "License compliance scanner: walks repos/manifests, classifies licenses, fails the build on non-open dependencies, assets without provenance, or binary blobs."
+
+[[bin]]
+name = "sevyn-license-scanner"
+path = "src/main.rs"
+
+[dependencies]

@@ -11,7 +11,7 @@ License compliance scanner that keeps the Sevyn stack clean — non-open asset o
 > — Kevon Porter, 2026-12-26
 
 **Replaces:** Per-title license audits, font/icon/asset license traps (desktop font licenses don't cover game embedding; Adobe Fonts forbids app embedding)
-**Status:** Planned — small, immediate, gates everything else
+**Status:** Building — scanner implemented and run over the engine stack (docs/audit-2026-12-26.md)
 
 ## Better, measurably
 
@@ -24,6 +24,24 @@ $0 forever, no per-title audit, compliance enforced by the build instead of by m
 - Every dependency and asset carries provenance (source + license) in the cook/bundle manifest.
 - The scanner walks manifests, Cargo/JS dependency trees, and asset packs; anything not on the open allowlist (MIT/Apache/BSD/zlib/CC0/OFL/ISC, GPL for Sevyn's own code) fails the build with the offending item named.
 - Source-available-but-restricted licenses fail. Patent-pool codecs as load-bearing paths fail. Binary blobs without provenance fail.
+
+## Implemented increment (2026-12-26)
+
+Working scanner (library + CLI, exit 1 on violations): classifies
+LICENSE files by content, evaluates declared Cargo.toml/package.json
+licenses as SPDX expressions (AND/OR/WITH — dual licensing handled),
+checks asset provenance manifests (source + allowed license required),
+and fails binary blobs with no provenance entry. Unknown and
+source-available-but-restricted fail closed, named.
+
+Seeded-violation tests: proprietary asset, restricted crate, blob
+without provenance, unknown license — each fails with a named reason.
+First real audit run over the Sevyn Engine trees + all nine replacement
+repos: **CLEAN** — full output in `docs/audit-2026-12-26.md`.
+
+Honest limits: marker-based classification, not legal advice; scans what
+is in the tree, does not yet resolve transitive registry dependencies
+(current crates have zero external deps; lockfile auditing is next).
 
 ## Proof criteria
 
