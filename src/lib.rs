@@ -26,6 +26,8 @@
 //! is in the tree: manifests + vendored code + assets), and SPDX parsing
 //! covers the common expression grammar, not the full spec.
 
+pub mod sweep;
+
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

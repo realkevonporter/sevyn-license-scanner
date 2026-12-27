@@ -75,6 +75,16 @@ Sister replacement repos live under
 [github.com/realkevonporter](https://github.com/realkevonporter) with the
 `sevyn-` prefix.
 
+## Round 2 (2026-12-27): dependency sweep, policy profiles, SBOM/NOTICE
+
+`src/sweep.rs` — dependency inventory across ecosystems (Cargo.lock,
+package.json, go.mod, requirements.txt) with tree walking, SPDX header and
+copyright-holder extraction from source, policy profiles that make the GPL
+question explicit (OwnCode allows the GPL stack; ShipGame flags GPL/AGPL
+dependencies; PermissiveOnly is strictest; missing license is always a named
+violation, never a pass), NOTICE generation, and CycloneDX-flavoured SBOM
+JSON. 8 tests.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). Adopted open libraries keep
